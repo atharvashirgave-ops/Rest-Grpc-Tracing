@@ -2,11 +2,11 @@ version: '3.9'
 services:
   postgres:
     image: postgres:15
-    container_name: rest_postgres
+    container_name: mds_postgres
     environment:
-      POSTGRES_DB: restdb
-      POSTGRES_USER: restuser
-      POSTGRES_PASSWORD: restpass
+      POSTGRES_DB: mdsdb
+      POSTGRES_USER: appuser
+      POSTGRES_PASSWORD: punekar
     ports:
       - "5432:5432"
     volumes:

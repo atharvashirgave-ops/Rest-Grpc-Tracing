@@ -1,0 +1,17 @@
+version: '3.9'
+services:
+  postgres:
+    image: postgres:15
+    container_name: rest_postgres
+    environment:
+      POSTGRES_DB: restdb
+      POSTGRES_USER: restuser
+      POSTGRES_PASSWORD: restpass
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: always
+
+volumes:
+  postgres_data:

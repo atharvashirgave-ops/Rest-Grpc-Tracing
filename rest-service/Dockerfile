@@ -8,7 +8,7 @@ COPY src ./src
 RUN mvn -q clean package -DskipTests
 
 
-FROM eclipse-temurin:17-jdk-alpine
+FROM eclipse-temurin:17-jdk
 
 WORKDIR /app
 

@@ -1,10 +1,14 @@
+server:
+  port: 8080
+
 spring:
   application:
-    name: demo
+    name: rest-service
+
   datasource:
-    url: jdbc:postgresql://postgres:5432/mdsdb
-    username: appuser
-    password: punekar
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/mdsdb}
+    username: ${SPRING_DATASOURCE_USERNAME:appuser}
+    password: ${SPRING_DATASOURCE_PASSWORD:punekar}
     driver-class-name: org.postgresql.Driver
 
   jpa:

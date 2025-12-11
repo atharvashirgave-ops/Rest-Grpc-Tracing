@@ -13,6 +13,20 @@ services:
       - postgres_data:/var/lib/postgresql/data
     restart: always
 
+
+  grpc-service:
+    build: ./grpc-service
+    container_name: grpc_service
+    depends_on:
+      - postgres
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/mdsdb
+      SPRING_DATASOURCE_USERNAME: appuser
+      SPRING_DATASOURCE_PASSWORD: punekar
+    ports:
+      - "8085:8085"
+    restart: always
+
   rest-service:
     build: ./rest-service
     container_name: rest_service
@@ -22,7 +36,6 @@ services:
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/mdsdb
       SPRING_DATASOURCE_USERNAME: appuser
       SPRING_DATASOURCE_PASSWORD: punekar
-      SPRING_PROFILES_ACTIVE: docker
     ports:
       - "8080:8080"
     restart: always
